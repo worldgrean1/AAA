@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: translink-voice-web
+    env: node
+    plan: starter
+    buildCommand: npm ci && npm run build
+    startCommand: npm run server:start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: GEMINI_API_KEY
+        sync: false
+        placeholder: "Enter your Gemini API Key from Google AI Studio"
+      - key: APP_URL
+        sync: false
+        placeholder: "Enter your Render service URL (e.g., https://translink-voice.onrender.com)"
+      - key: PORT
+        value: 3001
+      - key: ALLOWED_ORIGINS
+        sync: false
+        placeholder: "Optional: additional comma-separated allowed origins"
